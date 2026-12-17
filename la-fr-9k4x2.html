@@ -5,101 +5,445 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>کمپین فرانسه لاآکادمیا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--red:#FF0000;--ink:#191919;--muted:#5c5c5c;--line:#e7e7e7;--soft:#fafafa;--ok:#0a7a42;--warn:#9a6b00;--bad:#b30000}
+  :root{
+    --brand:#FF0000;
+    --brand-soft:#FFF2F2;
+    --brand-border:#FFD0D0;
+    --ink:#0F1115;
+    --ink-2:#2E333D;
+    --muted:#636B78;
+    --bg:#F5F6F8;
+    --surface:#FFFFFF;
+    --surface-2:#F8F9FB;
+    --line:#E6E8EE;
+    --line-strong:#D5D9E2;
+    --ok:#067647;
+    --ok-bg:#ECFDF3;
+    --ok-bd:#ABEFC6;
+    --warn:#B54708;
+    --warn-bg:#FFFAEB;
+    --warn-bd:#FEDF89;
+    --bad:#B42318;
+    --bad-bg:#FEF3F2;
+    --bad-bd:#FECDCA;
+    --radius-lg:20px;
+    --radius-md:14px;
+    --radius-sm:10px;
+    --shadow-sm:0 1px 2px rgba(15,17,21,.04),0 2px 8px rgba(15,17,21,.03);
+    --shadow-md:0 4px 16px rgba(15,17,21,.06),0 1px 3px rgba(15,17,21,.04);
+  }
   *{box-sizing:border-box}
-  body{margin:0;font-family:Tahoma,Vazirmatn,"Segoe UI",Arial,sans-serif;background:#f3f3f3;color:var(--ink);line-height:1.95;font-size:16px}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 18px 70px}
-  header.hero{background:#111;color:#fff;padding:44px 0 34px;border-bottom:6px solid var(--red)}
-  header.hero .wrap{padding-bottom:0}
-  .kicker{color:#ff7b7b;font-weight:700;font-size:14px}
-  h1{font-size:31px;line-height:1.5;margin:8px 0 10px}
-  .sub{color:#ddd;max-width:850px;margin:0}
-  .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-  .chip{background:#262626;border:1px solid #3a3a3a;color:#eee;border-radius:999px;padding:4px 13px;font-size:13px}
-  .toolbar{position:sticky;top:0;z-index:9;background:#111;color:#fff;padding:10px 0;border-bottom:3px solid var(--red)}
-  .toolbar .wrap{padding-bottom:0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .toolbar span{font-size:13px;color:#ccc;margin-left:auto}
-  button.tbtn{background:#fff;color:#111;border:0;border-radius:8px;padding:7px 16px;cursor:pointer;font-family:inherit;font-weight:700;font-size:13px}
-  button.tbtn.red{background:var(--red);color:#fff}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Vazirmatn","IRANSans","Segoe UI",Tahoma,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.9;
+    font-size:15.5px;
+    -webkit-font-smoothing:antialiased;
+    font-feature-settings:"tnum" 1;
+  }
+
+  /* Reading progress bar */
+  .progress-bar{
+    position:fixed;top:0;right:0;left:0;height:3px;z-index:50;background:transparent;pointer-events:none;
+  }
+  .progress-fill{
+    height:100%;width:0%;background:var(--brand);transition:width .1s linear;
+  }
+
+  /* Sticky Top App Bar */
+  .toolbar{
+    position:sticky;top:0;z-index:30;
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+    padding:10px 0;
+  }
+  .toolbar-inner{
+    max-width:1280px;margin:0 auto;padding:0 24px;
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  }
+  .brand-mark{
+    display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--ink);margin-left:auto;text-decoration:none;
+  }
+  .brand-dot{
+    width:12px;height:12px;border-radius:3px;background:var(--brand);display:inline-block;box-shadow:0 0 0 4px var(--brand-soft);
+  }
+  .brand-sep{color:var(--line-strong);font-weight:400}
+  .brand-sub{color:var(--muted);font-weight:500;font-size:13.5px}
+  .toolbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  button.tbtn{
+    appearance:none;
+    background:var(--surface);color:var(--ink);
+    border:1px solid var(--line-strong);
+    border-radius:10px;padding:7px 14px;
+    cursor:pointer;font-family:inherit;font-weight:600;font-size:13px;
+    transition:all .15s ease;
+  }
+  button.tbtn:hover{border-color:var(--ink);background:var(--surface-2)}
+  button.tbtn.red{background:var(--brand);color:#fff;border-color:var(--brand)}
+  button.tbtn.red:hover{background:#d90000;border-color:#d90000}
   button.tbtn:active{transform:scale(.97)}
-  nav.toc{background:#fff;border-bottom:1px solid var(--line);padding:10px 0}
-  nav.toc .wrap{padding-bottom:0;display:flex;gap:8px;flex-wrap:wrap}
-  nav.toc a{text-decoration:none;color:#333;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;background:var(--soft)}
-  nav.toc a:hover{border-color:var(--red);color:var(--red)}
-  section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;margin-top:22px}
-  section.editing{outline:3px dashed var(--red);outline-offset:-6px}
-  [contenteditable="true"]{background:#fffdf5}
-  h2{font-size:23px;margin:0 0 6px;border-bottom:3px solid var(--red);display:inline-block;padding-bottom:4px}
-  h3{font-size:18px;margin:24px 0 8px}
-  .lead{color:var(--muted);margin-top:4px}
-  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
-  th,td{border:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:right}
-  th{background:#111;color:#fff}
-  tr:nth-child(even) td{background:var(--soft)}
-  .verdict{background:#fff5f5;border:1px solid #ffd3d3;border-right:6px solid var(--red);border-radius:12px;padding:16px 18px;margin:16px 0}
-  .note{background:#fffaf0;border:1px solid #f0dfae;border-right:6px solid #d9a400;border-radius:12px;padding:14px 18px;margin:14px 0}
-  .good{background:#f0fbf4;border:1px solid #bfe8cf;border-right:6px solid var(--ok);border-radius:12px;padding:14px 18px;margin:14px 0}
-  .badbox{background:#fff5f5;border:1px solid #ffd3d3;border-right:6px solid var(--bad);border-radius:12px;padding:14px 18px;margin:14px 0}
-  ul,ol{padding-right:22px} li{margin:4px 0}
-  .copybox{border:1px solid var(--line);border-radius:12px;margin:16px 0;overflow:hidden}
-  .copybox header{background:#111;color:#fff;padding:9px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-  .copybox header b{font-size:14px}
-  .copybox pre{margin:0;padding:16px;background:#fff;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:15px;line-height:2}
-  .copy-btn{background:var(--red);color:#fff;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700}
-  .tag{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--soft)}
-  .tag.ok{color:var(--ok);border-color:#bfe8cf;background:#f0fbf4}
-  .tag.warn{color:var(--warn);border-color:#f0dfae;background:#fffaf0}
-  .tag.no{color:var(--bad);border-color:#ffd3d3;background:#fff5f5}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
-  .mini{border:1px solid var(--line);border-radius:12px;padding:15px;background:var(--soft)}
-  .mini b{display:block;margin-bottom:6px}
+
+  /* Hero */
+  header.hero{
+    background:radial-gradient(circle at 12% 15%, rgba(255,0,0,.18), transparent 42%),
+               linear-gradient(135deg, #0D0F14 0%, #171A23 100%);
+    color:#fff;
+    padding:48px 0 40px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .hero-inner{max-width:1280px;margin:0 auto;padding:0 24px}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,0,0,.14);border:1px solid rgba(255,0,0,.35);
+    color:#FF9E9E;font-weight:700;font-size:12.5px;
+    padding:4px 12px;border-radius:999px;
+  }
+  header.hero h1{
+    font-size:clamp(26px, 3.2vw, 36px);
+    font-weight:800;line-height:1.38;margin:14px 0 10px;letter-spacing:-.01em;
+  }
+  .sub{color:#C8CDD8;max-width:780px;margin:0;font-size:15.5px;line-height:1.85}
+
+  /* KPI Strip in Hero */
+  .kpi-strip{
+    display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:14px;margin-top:26px;
+  }
+  .kpi-card{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.11);
+    border-radius:14px;padding:16px 18px;
+  }
+  .kpi-card.accent{
+    background:rgba(255,0,0,.12);
+    border-color:rgba(255,0,0,.35);
+  }
+  .kpi-val{display:block;font-size:21px;font-weight:800;color:#fff;line-height:1.3}
+  .kpi-lbl{display:block;font-size:12.5px;color:#B5BCC9;margin-top:4px}
+
+  /* Mobile Horizontal TOC */
+  nav.toc-mobile{
+    display:none;
+    background:var(--surface);border-bottom:1px solid var(--line);
+    padding:10px 16px;overflow-x:auto;white-space:nowrap;gap:8px;
+    -webkit-overflow-scrolling:touch;
+  }
+  nav.toc-mobile a{
+    display:inline-block;text-decoration:none;color:var(--ink-2);
+    border:1px solid var(--line);border-radius:999px;
+    padding:4px 12px;font-size:12.5px;font-weight:600;background:var(--surface-2);
+    margin-left:6px;transition:all .15s ease;
+  }
+  nav.toc-mobile a.active, nav.toc-mobile a:hover{
+    border-color:var(--brand);color:var(--brand);background:var(--brand-soft);
+  }
+
+  /* Shell: Sidebar + Main */
+  .shell{
+    max-width:1280px;margin:0 auto;padding:28px 24px 80px;
+    display:grid;grid-template-columns:248px minmax(0, 1fr);gap:28px;align-items:start;
+  }
+  aside.sidebar{
+    position:sticky;top:72px;
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius-lg);padding:16px 12px;
+    box-shadow:var(--shadow-sm);
+    max-height:calc(100vh - 96px);overflow-y:auto;
+  }
+  .sidebar-title{
+    font-size:12px;font-weight:700;color:var(--muted);
+    padding:4px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:8px;
+  }
+  aside.sidebar nav{display:flex;flex-direction:column;gap:2px}
+  aside.sidebar a{
+    display:flex;align-items:center;gap:9px;
+    text-decoration:none;color:var(--ink-2);
+    font-size:13.5px;font-weight:500;
+    padding:7px 10px;border-radius:10px;
+    border-right:3px solid transparent;
+    transition:all .15s ease;
+  }
+  aside.sidebar a:hover{background:var(--surface-2);color:var(--ink)}
+  aside.sidebar a.active{
+    background:var(--brand-soft);color:var(--brand);font-weight:700;
+    border-right-color:var(--brand);
+  }
+  .toc-num{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:22px;height:22px;border-radius:6px;
+    background:var(--surface-2);color:var(--muted);
+    font-size:11.5px;font-weight:700;
+  }
+  aside.sidebar a.active .toc-num{background:var(--brand);color:#fff}
+
+  /* Main Sections */
+  main.content{min-width:0}
+  section{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    padding:30px 32px;
+    margin-bottom:22px;
+    box-shadow:var(--shadow-sm);
+    scroll-margin-top:78px;
+  }
+  section.editing{outline:2px dashed var(--brand);outline-offset:-6px}
+  [contenteditable="true"]{background:#FFFDF5;border-radius:8px}
+
+  h2{
+    font-size:21px;font-weight:800;margin:0 0 12px;color:var(--ink);
+    display:flex;align-items:center;gap:10px;padding-bottom:12px;
+    border-bottom:1px solid var(--line);
+  }
+  h2::before{
+    content:"";width:5px;height:22px;border-radius:999px;background:var(--brand);flex-shrink:0;
+  }
+  h3{
+    font-size:16.5px;font-weight:700;margin:26px 0 10px;color:var(--ink);
+  }
+  .lead{color:var(--muted);margin:0 0 16px;font-size:14.8px}
   .small{font-size:13.5px;color:var(--muted)}
-  code.ltr{direction:ltr;unicode-bidi:isolate;background:#f0f0f0;border-radius:6px;padding:1px 7px;font-size:13px}
-  .slide{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;background:var(--soft)}
-  .slide b.num{color:var(--red)}
-  footer{color:var(--muted);font-size:13px;margin-top:26px;text-align:center}
-  @media print{.toolbar,nav.toc,.copy-btn{display:none}body{background:#fff}section{border:0;break-inside:avoid}}
+  p{margin:8px 0}
+  ul,ol{padding-right:22px;margin:10px 0}
+  li{margin:6px 0;color:var(--ink-2)}
+
+  /* Tables */
+  .table-wrap{
+    width:100%;overflow-x:auto;margin:14px 0;
+    border:1px solid var(--line);border-radius:var(--radius-md);
+    background:var(--surface);
+  }
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+  th,td{padding:11px 14px;vertical-align:top;text-align:right;border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:0}
+  th{
+    background:var(--surface-2);color:var(--ink);font-weight:700;font-size:13px;
+    border-bottom:2px solid var(--line-strong);white-space:nowrap;
+  }
+  tbody tr:hover td{background:#FAFBFD}
+
+  /* Callouts */
+  .verdict,.note,.good,.badbox{
+    border-radius:var(--radius-md);padding:15px 18px;margin:16px 0;font-size:14.5px;
+    border:1px solid var(--line);border-right-width:4px;
+  }
+  .verdict{background:var(--brand-soft);border-color:var(--brand-border);border-right-color:var(--brand)}
+  .note{background:var(--warn-bg);border-color:var(--warn-bd);border-right-color:#D97706}
+  .good{background:var(--ok-bg);border-color:var(--ok-bd);border-right-color:var(--ok)}
+  .badbox{background:var(--bad-bg);border-color:var(--bad-bd);border-right-color:var(--bad)}
+
+  /* Budget Visualization */
+  .budget-viz{
+    background:var(--surface-2);border:1px solid var(--line);
+    border-radius:var(--radius-md);padding:18px 20px;margin:14px 0 18px;
+  }
+  .budget-head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    font-size:14px;font-weight:700;margin-bottom:12px;
+  }
+  .budget-ratio{
+    font-size:12.5px;color:var(--brand);background:var(--brand-soft);
+    border:1px solid var(--brand-border);padding:2px 10px;border-radius:999px;
+  }
+  .budget-track{
+    display:flex;height:36px;border-radius:10px;overflow:hidden;gap:3px;
+  }
+  .budget-seg{
+    display:flex;align-items:center;justify-content:center;
+    font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;padding:0 10px;
+  }
+  .seg-legal{background:var(--brand)}
+  .seg-general{background:var(--ink)}
+  .budget-legend{
+    display:flex;flex-direction:column;gap:6px;margin-top:12px;font-size:13px;color:var(--ink-2);
+  }
+  .dot{
+    display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:8px;vertical-align:middle;
+  }
+  .dot-red{background:var(--brand)}
+  .dot-dark{background:var(--ink)}
+
+  /* Slide Decks (Instagram Carousels) */
+  .slide-deck{
+    display:grid;grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
+    gap:12px;margin:14px 0 18px;
+  }
+  .slide{
+    border:1px solid var(--line);border-top:3px solid var(--brand);
+    border-radius:var(--radius-md);padding:14px 16px;
+    background:var(--surface);box-shadow:var(--shadow-sm);
+    font-size:14px;line-height:1.8;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .slide:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+  .slide b.num{
+    display:block;color:var(--brand);font-size:12.5px;font-weight:800;margin-bottom:6px;
+  }
+
+  /* Copyboxes */
+  .copybox{
+    border:1px solid var(--line);border-radius:var(--radius-md);
+    margin:16px 0;overflow:hidden;background:var(--surface);
+    box-shadow:var(--shadow-sm);
+  }
+  .copybox header{
+    background:var(--surface-2);color:var(--ink);
+    border-bottom:1px solid var(--line);
+    padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  }
+  .copybox header b{font-size:13.8px;font-weight:700}
+  .copybox pre{
+    margin:0;padding:18px 20px;background:var(--surface);color:var(--ink-2);
+    white-space:pre-wrap;word-break:break-word;
+    font-family:inherit;font-size:14.5px;line-height:1.95;
+  }
+  .copy-btn{
+    appearance:none;background:var(--ink);color:#fff;border:0;
+    border-radius:8px;padding:6px 14px;cursor:pointer;
+    font-family:inherit;font-size:12.5px;font-weight:700;
+    transition:background .15s ease;white-space:nowrap;
+  }
+  .copy-btn:hover{background:var(--brand)}
+  .copy-btn.copied{background:var(--ok)}
+
+  /* Tags & Inline Code */
+  .tag{
+    display:inline-block;border-radius:999px;padding:2px 10px;
+    font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--surface-2);
+  }
+  .tag.ok{color:var(--ok);border-color:var(--ok-bd);background:var(--ok-bg)}
+  .tag.warn{color:var(--warn);border-color:var(--warn-bd);background:var(--warn-bg)}
+  .tag.no{color:var(--bad);border-color:var(--bad-bd);background:var(--bad-bg)}
+  code.ltr{
+    direction:ltr;unicode-bidi:isolate;
+    background:#F1F3F7;border:1px solid var(--line);color:var(--ink);
+    border-radius:6px;padding:1px 7px;font-size:12.8px;
+    font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+
+  footer{
+    color:var(--muted);font-size:13px;margin-top:28px;
+    text-align:center;padding:18px 0;border-top:1px solid var(--line);
+  }
+
+  /* Responsive */
+  @media (max-width:1024px){
+    .shell{grid-template-columns:1fr;padding:18px 16px 64px}
+    aside.sidebar{display:none}
+    nav.toc-mobile{display:block;position:sticky;top:54px;z-index:25}
+    .kpi-strip{grid-template-columns:repeat(2, minmax(0, 1fr))}
+    section{padding:22px 18px}
+  }
+  @media (max-width:560px){
+    .toolbar-inner{padding:0 14px}
+    .brand-sub,.brand-sep{display:none}
+    .hero-inner{padding:0 16px}
+    header.hero{padding:32px 0 28px}
+    .kpi-strip{grid-template-columns:1fr 1fr;gap:10px}
+    .kpi-val{font-size:17px}
+    .slide-deck{grid-template-columns:1fr}
+  }
+
+  /* Print / PDF */
+  @media print{
+    .progress-bar,.toolbar,aside.sidebar,nav.toc-mobile,.copy-btn{display:none!important}
+    body{background:#fff;font-size:13.5px}
+    header.hero{background:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 0}
+    .shell{display:block;padding:0;max-width:100%}
+    section{border:0;box-shadow:none;padding:14px 0;margin-bottom:12px;break-inside:auto}
+    .copybox,.verdict,.note,.budget-viz,.slide{break-inside:avoid}
+    .table-wrap{overflow:visible;border:1px solid #ddd}
+    table{min-width:0}
+  }
 </style>
 </head>
 <body>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <a class="brand-mark" href="#verdict">
+      <span class="brand-dot"></span>
+      <span>لاآکادمیا</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-sub">کمپین زبان فرانسه</span>
+    </a>
+    <div class="toolbar-actions">
+      <button class="tbtn red" id="editToggle" type="button">ویرایش کن</button>
+      <button class="tbtn" id="saveBtn" type="button">ذخیره نسخه ویرایش‌شده</button>
+      <button class="tbtn" id="printBtn" type="button">چاپ و PDF</button>
+    </div>
+  </div>
+</div>
+
 <header class="hero">
-  <div class="wrap">
+  <div class="hero-inner">
     <div class="kicker">لاآکادمیا · برنامه‌ی کمپین فرانسه</div>
     <h1>کمپین دوره‌ی «زبان فرانسه عمومی»</h1>
-    <p class="sub">هر چیزی که برای اجرای کمپین سه‌ماهه‌ی فرانسه لازم داریم این‌جاست: متن‌ها، سناریوها، تقویم، فهرست کانال‌ها و بودجه‌ی اینفلوئنسر و رپورتاژ. هر بخش را می‌شود همین‌جا ویرایش کرد.</p>
-    <div class="meta">
-      <span class="chip">مخاطب: ۸۰٪ حقوقی، ۲۰٪ غیرحقوقی</span>
-      <span class="chip">اینفلوئنسر و رپورتاژ: ۷ میلیون تومان</span>
-      <span class="chip">بدون وبینار</span>
-      <span class="chip">سه ماه، بدون تاریخ؛ بر اساس ترتیب محتوا</span>
+    <p class="sub">برنامه‌ی اجرای سه‌ماهه شامل استراتژی مخاطب، متن‌های آماده‌ی تلگرام و اینستاگرام، تقویم محتوا، فهرست تماس‌ها، بودجه‌ی اینفلوئنسر و رپورتاژ و چک‌لیست اجرا.</p>
+    <div class="kpi-strip">
+      <div class="kpi-card">
+        <span class="kpi-val">۴۰ جلسه</span>
+        <span class="kpi-lbl">ضبط‌شده در ۳ بخش · بدون وبینار</span>
+      </div>
+      <div class="kpi-card accent">
+        <span class="kpi-val">۷ میلیون تومان</span>
+        <span class="kpi-lbl">سقف بودجه‌ی اینفلوئنسر و رپورتاژ</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-val">۸۰٪ / ۲۰٪</span>
+        <span class="kpi-lbl">سهم حقوقی به غیرحقوقی</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-val">۱۲ هفته</span>
+        <span class="kpi-lbl">اجرای تدریجی بر اساس ترتیب محتوا</span>
+      </div>
     </div>
   </div>
 </header>
 
-<div class="toolbar"><div class="wrap">
-  <button class="tbtn red" id="editToggle" type="button">ویرایش کن</button>
-  <button class="tbtn" id="saveBtn" type="button">ذخیره نسخه ویرایش‌شده</button>
-  <button class="tbtn" id="printBtn" type="button">چاپ و PDF</button>
-  <span>وقتی «ویرایش کن» را زدی، روی هر متن کلیک کن و همان جا عوضش کن؛ بعد با «ذخیره» فایل تازه می‌گیری.</span>
-</div></div>
+<nav class="toc-mobile" aria-label="فهرست بخش‌ها">
+    <a href="#verdict" data-toc="verdict">حکم نهایی</a>    <a href="#audience" data-toc="audience">مخاطب و صدای مردم</a>    <a href="#telegram" data-toc="telegram">گروه تلگرام</a>    <a href="#instagram" data-toc="instagram">اینستاگرام و سناریوها</a>    <a href="#negin" data-toc="negin">معرفی مدرس</a>    <a href="#coursegroups" data-toc="coursegroups">گروه‌های دوره‌ها</a>    <a href="#copytexts" data-toc="copytexts">متن‌های آماده</a>    <a href="#calendar" data-toc="calendar">تقویم سه‌ماهه</a>    <a href="#exacttexts" data-toc="exacttexts">متن‌های تماس و پاسخ</a>    <a href="#contacts" data-toc="contacts">فهرست تماس‌ها</a>    <a href="#benchmarks" data-toc="benchmarks">بنچ‌مارک و رپورتاژ</a>    <a href="#reportage" data-toc="reportage">بودجه و میکروها</a>    <a href="#seo" data-toc="seo">سئو در یک نگاه</a>    <a href="#seoimpl" data-toc="seoimpl">سئوی اجراشده</a>    <a href="#checklist" data-toc="checklist">چک‌لیست اجرا</a>
+</nav>
 
-<nav class="toc"><div class="wrap">
-  <a href="#verdict">حکم نهایی</a><a href="#audience">مخاطب و صدای مردم</a><a href="#telegram">گروه تلگرام</a><a href="#negin">معرفی نگین</a><a href="#coursegroups">گروه‌های دوره‌ها</a>
-  <a href="#instagram">اینستاگرام و سناریوها</a><a href="#copytexts">متن‌های آماده</a><a href="#exacttexts">متن‌های دقیق تماس</a><a href="#calendar">تقویم سه ماهه</a>
-  <a href="#reportage">ریپورتاژ و اینفلوئنسر</a><a href="#seo">سئو</a><a href="#checklist">چک‌لیست اجرا</a>
-</div></nav>
+<div class="shell">
+  <aside class="sidebar" aria-label="فهرست بخش‌ها">
+    <div class="sidebar-title">فهرست بخش‌ها</div>
+    <nav>
+      <a href="#verdict" data-toc="verdict"><span class="toc-num">۱</span><span>حکم نهایی</span></a>
+      <a href="#audience" data-toc="audience"><span class="toc-num">۲</span><span>مخاطب و صدای مردم</span></a>
+      <a href="#telegram" data-toc="telegram"><span class="toc-num">۳</span><span>گروه تلگرام</span></a>
+      <a href="#instagram" data-toc="instagram"><span class="toc-num">۴</span><span>اینستاگرام و سناریوها</span></a>
+      <a href="#negin" data-toc="negin"><span class="toc-num">۵</span><span>معرفی مدرس</span></a>
+      <a href="#coursegroups" data-toc="coursegroups"><span class="toc-num">۶</span><span>گروه‌های دوره‌ها</span></a>
+      <a href="#copytexts" data-toc="copytexts"><span class="toc-num">۷</span><span>متن‌های آماده</span></a>
+      <a href="#calendar" data-toc="calendar"><span class="toc-num">۸</span><span>تقویم سه‌ماهه</span></a>
+      <a href="#exacttexts" data-toc="exacttexts"><span class="toc-num">۹</span><span>متن‌های تماس و پاسخ</span></a>
+      <a href="#contacts" data-toc="contacts"><span class="toc-num">۱۰</span><span>فهرست تماس‌ها</span></a>
+      <a href="#benchmarks" data-toc="benchmarks"><span class="toc-num">۱۱</span><span>بنچ‌مارک و رپورتاژ</span></a>
+      <a href="#reportage" data-toc="reportage"><span class="toc-num">۱۲</span><span>بودجه و میکروها</span></a>
+      <a href="#seo" data-toc="seo"><span class="toc-num">۱۳</span><span>سئو در یک نگاه</span></a>
+      <a href="#seoimpl" data-toc="seoimpl"><span class="toc-num">۱۴</span><span>سئوی اجراشده</span></a>
+      <a href="#checklist" data-toc="checklist"><span class="toc-num">۱۵</span><span>چک‌لیست اجرا</span></a>
+    </nav>
+  </aside>
 
-<main class="wrap">
-
+  <main class="content">
 <section id="verdict" data-editable>
   <h2>حکم نهایی در یک صفحه</h2>
-  <p class="lead">اگر فقط همین بخش خوانده شود، برنامه روشن است.</p>
   <div class="verdict">
     <b>ما برای این دوره یک لانچ پرسر‌و‌صدا نمی‌سازیم.</b>
     دوره ضبط‌شده است و همیشه باز است؛ پس فشار آوردن در یک هفته فقط آدم را خسته می‌کند و به برند هم نمی‌خورد. آرام و سه‌ماهه جلو می‌رویم: اول دانشجوهای خودمان و انجمن‌ها، بعد میکروهای حقوقی غیرخشک و یک رپورتاژ در رسانه‌ی مدرن آموزشی و اپلای، بعد بازار عمومی با سئو و دو تست کوچک، و آخرش فقط همان کانالی را تکرار می‌کنیم که واقعا ثبت‌نام آورده باشد. از آن حرف‌های «آخرین فرصت» و «ظرفیت محدود» هم خبری نیست.
   </div>
-  <table>
+  <div class="table-wrap"><table>
     <tr><th>پرسش</th><th>پاسخ نهایی این نسخه</th></tr>
     <tr><td>نام و ساختار دوره</td><td>زبان فرانسه عمومی؛ ۴۰ جلسه ضبط‌شده در سه بخش داخلی مبتدی (۱۶)، متوسط (۱۴) و پیشرفته (۱۰)، با تدریس نگین حاجی‌زاده</td></tr>
     <tr><td>قرارداد فروش</td><td>قیمت فروش ۳٬۹۹۹٬۰۰۰ تومان؛ قیمت اصلی ۴٬۸۰۰٬۰۰۰ تومان؛ دسترسی مادام‌العمر؛ بدون گواهی؛ امکان پرداخت اقساطی؛ شرایط قسط هنوز مشخص نشده</td></tr>
@@ -107,24 +451,24 @@
     <tr><td>ترتیب مخاطب</td><td>حقوقی‌ها (۸۰٪) اول و با سهم بیشتر بودجه؛ غیرحقوقی‌ها (۲۰٪) بعد از جواب گرفتن صفحه در کانال گرم</td></tr>
     <tr><td>وبینار</td><td>نداریم؛ فروش مستقیم از صفحه محصول پس از تست خرید</td></tr>
     <tr><td>خرج رسانه</td><td>سقف اینفلوئنسر و رپورتاژ ۷ میلیون تومان؛ ماه اول تقریبا صفر؛ اولین تست پولی از هفته‌ی پنجم؛ فرادرس فعلا بیرون است</td></tr>
-  </table>
+  </table></div>
 </section>
 
 <section id="audience" data-editable>
   <h2>مخاطب و صدای مردم</h2>
-  <p class="lead">از هر ۱۰۰ نفری که این دوره به کارشان می‌آید، حدود ۸۰ نفر حقوقی‌اند و ۲۰ نفر نه. پیام و بودجه را هم همین‌طور تقسیم کرده‌ام.</p>
-  <table>
+  <p class="lead">ترکیب مخاطب: ۸۰٪ حقوقی، ۲۰٪ غیرحقوقی.</p>
+  <div class="table-wrap"><table>
     <tr><th></th><th>حقوقی‌ها (۸۰٪)</th><th>غیرحقوقی‌ها (۲۰٪)</th></tr>
     <tr><td>کی هستند</td><td>دانشجوی حقوق، داوطلب ارشد و وکالت، وکیل جوان؛ مخاطب همین پیج و کانال‌های خودمان</td><td>کسی که فرانسه می‌خواهد برای تحصیل، کار یا علاقه به فرهنگ؛ لاآکادمیا را نمی‌شناسد</td></tr>
     <tr><td>اولین سؤال ذهنشان</td><td>زبان دوم به درد من می‌خورد؟ وقتش را دارم؟</td><td>چرا یک آکادمی حقوقی فرانسه درس می‌دهد؟ از کجا شروع کنم؟</td></tr>
     <tr><td>پیام</td><td>زبان دوم برای حقوقدان؛ تحصیل، اپلای و خواندن منابع اصلی (کاروسل ۲، ریلز ۳)</td><td>مسیر روشن از صفر، جلسه‌به‌جلسه؛ بدون «حقوقی» در تیتر (کاروسل ۱، ریلز ۱ و ۲)</td></tr>
     <tr><td>از کجا می‌رسیم به آن‌ها</td><td>انجمن‌های علمی، گروه دانشجوهای قبلی، میکروهای حقوقی</td><td>میکروهای زندگی در فرانسه و کانال‌های ایرانیان فرانسه</td></tr>
     <tr><td>سهم از بودجه‌ی ۷ میلیونی</td><td>۵٬۶۰۰٬۰۰۰ تومان</td><td>۱٬۴۰۰٬۰۰۰ تومان</td></tr>
-  </table>
+  </table></div>
 
   <h3>مردم درباره‌ی ما چه می‌گویند</h3>
-  <p class="small">پیج @law_academia با ۴۸٫۳ هزار دنبال‌کننده؛ ۱۲ پست اخیر، ۲۴ مورد از پست‌هایی که پیج را تگ کرده‌اند، هشتگ لاآکادمیا و جستجوی نام پیج خوانده شد. عددها همان‌هایی‌اند که زیر پست‌ها دیده می‌شود.</p>
-  <table>
+  <p class="small">برآیند کامنت‌ها، پست‌ها و تگ‌های پیج @law_academia (۴۸٫۳ هزار دنبال‌کننده):</p>
+  <div class="table-wrap"><table>
     <tr><th>چه دیده می‌شود</th><th>نمونه</th><th>برای فرانسه چه می‌کنیم</th></tr>
     <tr><td>کامنت کلیدواژه جای قیمت و شرایط را گرفته</td><td>ده پست از دوازده پست اخیر؛ مثلا ۵۵۷ کامنت زیر دوره‌ی انگلیسی حقوقی و ۱٬۸۹۰ کامنت زیر پست UNIC. شهریه و قسط در دایرکت و تلگرام پرسیده می‌شود، نه زیر پست</td><td>برای فرانسه هم کلمه‌ی «فرانسه» را می‌گذاریم و ادمین پاسخ دسته‌ای آماده دارد (متن‌ها پایین هست)</td></tr>
     <tr><td>مردم دنبال «از کجا شروع کنم» هستند</td><td>زیر پست مهندسی حقوقی حدود ده نفر نوشته‌اند «ممنون میشم راهنمایی کنید»</td><td>کاروسل «فرانسه را از کجا شروع کنیم؟» دقیقا جواب همین سؤال است</td></tr>
@@ -133,12 +477,12 @@
     <tr><td>لحن گرم و قدردانی</td><td>«به به... چهره های آشنا»، «از کادر مجموعه لاآکادمیا تشکر و قدردانی فراوان دارم»</td><td>لحن اعلان‌ها همین‌طور گرم و بی‌ادعا می‌ماند</td></tr>
     <tr><td>هشتگ لاآکادمیا تقریبا فقط پست‌های خود پیج است</td><td>محتوای ساخته‌ی کاربر و دانشجو کم است</td><td>از دانشجوهای فرانسه و میکروها می‌خواهیم تجربه‌شان را با هشتگ بگذارند</td></tr>
     <tr><td>شکایت عمومی از پشتیبانی، قسط یا بازپرداخت دیده نشد</td><td>گفت‌وگوها خصوصی است و در پست‌ها نیست</td><td>بعد از لانچ، سؤال‌های دایرکت را جمع می‌کنیم و پاسخ‌های آماده را به‌روز می‌کنیم</td></tr>
-  </table>
+  </table></div>
 </section>
 
 <section id="telegram" data-editable>
   <h2>گروه تلگرام Law Text Course و کانال دانشجویان قبلی</h2>
-  <p class="lead">گروه «Law Texts Course - L.A» با ۸۲ عضو گرم‌ترین مخاطب ماست. ادمین در این گروه همیشه یک‌جور می‌نویسد و متن‌های فرانسه هم با همین اسکلت نوشته شده‌اند، نه کپی:</p>
+  <p class="lead">گروه «Law Texts Course - L.A» (۸۲ عضو) گرم‌ترین مخاطب ماست. الگوی پیام‌های این گروه:</p>
   <ul style="margin:8px 0 0">
     <li><b>شروع:</b> سلام دوستان با آرزوی خیر؛ نیمه‌محاوره‌ای و محترمانه، با ضمیر جمع.</li>
     <li><b>خبر در جمله‌ی اول:</b> دوره‌ی تازه در همان چند خط اول معرفی می‌شود.</li>
@@ -148,15 +492,15 @@
     <li><b>پیام‌های عملی:</b> جلسه و لینک در یک تا دو خط.</li>
   </ul>
   <h3>اصل کار با گروه دانشجوهای قبلی</h3>
-  <table>
+  <div class="table-wrap"><table>
     <tr><th>اصل</th><th>دلیل</th></tr>
     <tr><td>اعلان اول کوتاه و خبری، مثل خبرهای خود لاآکادمیا</td><td>اعتماد از قبل هست؛ لازم نیست از صفر قانع کنیم</td></tr>
     <tr><td>حداکثر دو پیام در ماه اول</td><td>گروه دانشجویی جای تبلیغ هفتگی نیست؛ خسته شوند، گروه را ترک می‌کنند</td></tr>
     <tr><td>جواب سؤال واقعی، نه تبلیغ تازه</td><td>هر جواب خوب یک یادآوری طبیعی است</td></tr>
     <tr><td>لینک مستقیم صفحه‌ی محصول و آیدی ادمین در همان پیام</td><td>خواننده نباید دنبال راه ثبت‌نام بگردد</td></tr>
     <tr><td>پیام را فقط ادمین لاآکادمیا از اکانت خودش می‌فرستد</td><td>هر متن قبل از ارسال یک بار دیگر خوانده می‌شود</td></tr>
-  </table>
-  <div class="note">عدد پیشنهاد ویژه‌ی دانشجوهای قبلی هنوز مشخص نشده و جایش در متن‌ها خالی است. تا عدد نیامده، آن خط در پیام ارسالی نمی‌نشیند.</div>
+  </table></div>
+  <div class="note">پیشنهاد ویژه‌ی دانشجوهای قبلی پس از نهایی شدن در خط خالی درج می‌شود.</div>
 
   <div class="copybox"><header><b>تلگرام ۱) اعلان اول فرانسه در گروه دانشجویان قبلی — با الهام از لحن گروه، نوشته تازه</b><button class="copy-btn" type="button">کپی</button></header>
   <pre>سلام دوستان عزیز، امیدوارم همگی سلامت باشید
@@ -204,14 +548,14 @@ t.me/law_academia_admin
   <h2>اینستاگرام لاآکادمیا؛ استراتژی محتوا، کاروسل و سناریو</h2>
 
   <h3>مشخصات طراحی همه محتواهای اینستاگرام این کمپین</h3>
-  <table>
+  <div class="table-wrap"><table>
     <tr><th>مورد</th><th>قاعده اجرا</th></tr>
     <tr><td>پس‌زمینه و رنگ</td><td>پس‌زمینه سفید مثل بنر قبلی دوره؛ قرمز فقط #FF0000 برای تیتر و نشان؛ بدون قرمز تیره یا زرشکی</td></tr>
     <tr><td>فونت</td><td>فونت فعلی سایت؛ فونت وزیرمتن بنر قبلی تکرار نمی‌شود</td></tr>
     <tr><td>امضا</td><td>پایین هر اسلاید: تیم لاآکادمیا؛ نام فردی در امضا نمی‌آید</td></tr>
     <tr><td>عکس مدرس</td><td>فقط در محتوای دوره تکی و پس از تأیید بایو و عکس از نگین؛ در کارت بسته‌ها عکس و نام مدرس نمی‌آید</td></tr>
     <tr><td>ریتم انتشار</td><td>پست اصلی شب ساعت ۲۱؛ لینکدین یک ساعت بعد؛ تلگرام روز بعد؛ استوری یادآوری نزدیک انتشار بعدی</td></tr>
-  </table>
+  </table></div>
 
   <h3>الگوی ثابت پست معرفی دوره در پیج</h3>
   <p class="small">پیج @law_academia ۴۸٫۳ هزار دنبال‌کننده و ۶۹۴ پست دارد. بایو سه خط ایموجی‌دار است: دوره‌های آزمونی و مهارت‌افزایی، مسیر شغلی و مشاوره و اپلای، پادکست و وبلاگ. هایلایت‌ها: پادکست، وبلاگ، Moot Court، رضایت از دوره، گرایش‌های ارشد، کارنامه‌ها، پرسش و پاسخ، وبینارها و دوره‌های ما. پست‌های معرفی دوره همه یک قالب دارند:</p>
@@ -246,18 +590,19 @@ General French Course
 #لاآکادمیا #زبان_فرانسه #آموزش_فرانسه #فرانسه_از_صفر #دانشجوی_حقوق #زبان_دوم #اپلای #GeneralFrench #LawAcademia</pre></div>
 
   <h3>پنج ستون محتوایی کمپین در پیج</h3>
-  <table>
+  <div class="table-wrap"><table>
     <tr><th>ستون</th><th>مخاطب</th><th>قالب اصلی</th><th>سهم از محتوا</th></tr>
     <tr><td>شروع از صفر</td><td>عمومی</td><td>کاروسل نقشه راه</td><td>هر ماه یک کاروسل</td></tr>
     <tr><td>زبان دوم برای حقوقدان</td><td>حقوقی</td><td>کاروسل کوتاه و پست متنی</td><td>ماه اول پررنگ‌تر</td></tr>
     <tr><td>سؤال واقعی دانشجو</td><td>هر دو</td><td>کاروسل پرسش و پاسخ و استوری سؤال</td><td>بعد از هر اعلان</td></tr>
     <tr><td>داخل دوره چه خبر است</td><td>هر دو</td><td>ریلز کوتاه و اسلاید ساختار دوره</td><td>فقط با واقعیت سندشده دوره</td></tr>
     <tr><td>اشتباه‌های شروع</td><td>عمومی</td><td>ریلز مسئله‌محور</td><td>ماه دوم و سوم</td></tr>
-  </table>
+  </table></div>
 
   <h3>کاروسل ۱ — عمومی: «فرانسه را از کجا شروع کنیم؟»</h3>
   <p class="small">۸ اسلاید. متن روی هر اسلاید کوتاه است؛ کپشن کامل پایین آمده است. اجرا: پس‌زمینه سفید، تیتر قرمز #FF0000، متن مشکی، فونت فعلی سایت.</p>
-  <div class="slide"><b class="num">اسلاید ۱ — کاور:</b> فرانسه را از کجا شروع کنیم؟<br>یک مسیر روشن، جلسه‌به‌جلسه، از صفر<br><span class="small">پایین اسلاید: تیم لاآکادمیا</span></div>
+  <div class="slide-deck">
+<div class="slide"><b class="num">اسلاید ۱ — کاور:</b> فرانسه را از کجا شروع کنیم؟<br>یک مسیر روشن، جلسه‌به‌جلسه، از صفر<br><span class="small">پایین اسلاید: تیم لاآکادمیا</span></div>
   <div class="slide"><b class="num">اسلاید ۲ — مسئله:</b> بیشتر آدم‌ها از وسط راه شروع می‌کنند؛ چند ویدیوی جدا، بدون نقشه.<br>نتیجه‌اش هم معلوم است: بعد از چند روز رها می‌شود.</div>
   <div class="slide"><b class="num">اسلاید ۳ — نقشه راه:</b> دوره تازه لاآکادمیا یک مسیر مشخص دارد:<br>۴۰ جلسه ضبط‌شده، در سه بخش مبتدی، متوسط و پیشرفته.</div>
   <div class="slide"><b class="num">اسلاید ۴ — چرا ضبط‌شده:</b> سر ساعت خاصی آنلاین نیستید.<br>ویدیوها در پنل‌تان می‌ماند و با سرعت خودتان جلو می‌روید.</div>
@@ -265,7 +610,8 @@ General French Course
   <div class="slide"><b class="num">اسلاید ۶ — برای چه کسی:</b> برای تحصیل، سفر و مهاجرت تحصیلی؛<br>و برای هر کسی که می‌خواهد فرانسه را منظم شروع کند.</div>
   <div class="slide"><b class="num">اسلاید ۷ — واقعیت خرید:</b> قیمت دوره ۳٬۹۹۹٬۰۰۰ تومان است؛ دسترسی به ویدیوها مادام‌العمر است و امکان پرداخت اقساطی هم وجود دارد.<br><span class="small">شرایط قسط را از ادمین بپرسید؛ عدد قسط در اسلاید نمی‌آید تا اعلام شود.</span></div>
   <div class="slide"><b class="num">اسلاید ۸ — دعوت:</b> مشخصات کامل و ثبت‌نام از لینک صفحه.<br>سؤال داشتید، ادمین پاسخ می‌دهد.<br><span class="small">تیم لاآکادمیا</span></div>
-  <div class="copybox"><header><b>کپشن کاروسل ۱</b><button class="copy-btn" type="button">کپی</button></header>
+  </div>
+<div class="copybox"><header><b>کپشن کاروسل ۱</b><button class="copy-btn" type="button">کپی</button></header>
   <pre>فرانسه را از کجا شروع کنیم؟
 
 اگر شروع‌تان پراکنده بوده، این بار از یک مسیر روشن شروع کنید: دوره ضبط‌شده «زبان فرانسه عمومی» لاآکادمیا با تدریس نگین حاجی‌زاده، ۴۰ جلسه از صفر در سه بخش مبتدی، متوسط و پیشرفته.
@@ -279,13 +625,15 @@ General French Course
 
   <h3>کاروسل ۲ — حقوقی: «زبان دوم برای حقوقدان»</h3>
   <p class="small">۶ اسلاید. نکته مهم: خود دوره عمومی است؛ زاویه حقوقی فقط دلیل استفاده حقوقدان از این زبان دوم است.</p>
-  <div class="slide"><b class="num">اسلاید ۱ — کاور:</b> زبان دوم، برای حقوقدان یک ابزار است؛ نه یک سرگرمی.</div>
+  <div class="slide-deck">
+<div class="slide"><b class="num">اسلاید ۱ — کاور:</b> زبان دوم، برای حقوقدان یک ابزار است؛ نه یک سرگرمی.</div>
   <div class="slide"><b class="num">اسلاید ۲ — چرا فرانسه:</b> منابع فرانسوی‌زبان، فرصت‌های تحصیلی و کاری در کشورهای فرانسوی‌زبان، و خواندن متن اصلی؛ همه از بلد بودن زبان شروع می‌شوند.</div>
   <div class="slide"><b class="num">اسلاید ۳ — دوره چیست:</b> «زبان فرانسه عمومی» لاآکادمیا؛ دوره‌ای ضبط‌شده و عمومی، با ۴۰ جلسه از صفر در سه بخش مبتدی، متوسط و پیشرفته، با تدریس نگین حاجی‌زاده.</div>
   <div class="slide"><b class="num">اسلاید ۴ — چرا ضبط‌شده:</b> بین کلاس و آزمون و کار، ساعت ثابت همیشه جواب نمی‌دهد. این دوره با سرعت خودتان پیش می‌رود.</div>
   <div class="slide"><b class="num">اسلاید ۵ — واقعیت خرید:</b> ۳٬۹۹۹٬۰۰۰ تومان؛ دسترسی مادام‌العمر به ویدیوها؛ امکان پرداخت اقساطی.</div>
   <div class="slide"><b class="num">اسلاید ۶ — دعوت:</b> مشخصات و ثبت‌نام از لینک صفحه.<br><span class="small">تیم لاآکادمیا</span></div>
-  <div class="copybox"><header><b>کپشن کاروسل ۲</b><button class="copy-btn" type="button">کپی</button></header>
+  </div>
+<div class="copybox"><header><b>کپشن کاروسل ۲</b><button class="copy-btn" type="button">کپی</button></header>
   <pre>برای حقوقدانی که به تحصیل، اپلای، کار یا خواندن منابع فرانسوی‌زبان فکر می‌کند، زبان فرانسه یک زبان دوم واقعی است.
 
 دوره ضبط‌شده «زبان فرانسه عمومی» در لاآکادمیا منتشر شده است: ۴۰ جلسه از صفر، در سه بخش مبتدی، متوسط و پیشرفته، با تدریس نگین حاجی‌زاده.
@@ -295,21 +643,23 @@ General French Course
 — تیم لاآکادمیا</pre></div>
 
   <h3>کاروسل ۳ — پرسش‌های پرتکرار</h3>
-  <div class="slide"><b class="num">اسلاید ۱ — کاور:</b> قبل از شروع فرانسه، این سؤال‌ها را بپرسید.</div>
+  <div class="slide-deck">
+<div class="slide"><b class="num">اسلاید ۱ — کاور:</b> قبل از شروع فرانسه، این سؤال‌ها را بپرسید.</div>
   <div class="slide"><b class="num">اسلاید ۲:</b> دوره زنده است؟<br>نه، ضبط‌شده است و با سرعت خودتان پیش می‌روید.</div>
   <div class="slide"><b class="num">اسلاید ۳:</b> کمی فرانسه بلدم؛ از کجا شروع کنم؟<br>جلسه‌های اول بخش مبتدی را برای سنجش خودتان ببینید؛ اگر مسلط بودید، از بخش متوسط ادامه بدهید.</div>
   <div class="slide"><b class="num">اسلاید ۴:</b> مدت دسترسی چقدر است؟<br>مادام‌العمر به ویدیوها. گواهی دارد؟ نه، این دوره گواهی پایان دوره ندارد.</div>
   <div class="slide"><b class="num">اسلاید ۵:</b> پرداخت اقساطی دارد؟<br>امکانش هست؛ شرایط دقیق را از ادمین بپرسید.</div>
   <div class="slide"><b class="num">اسلاید ۶ — دعوت:</b> مشخصات کامل و ثبت‌نام از لینک صفحه.<br><span class="small">تیم لاآکادمیا</span></div>
 
-  <h3>سناریوی ریلز ۱ — عمومی: «شروع کرده‌اید و رهایش کرده‌اید؟»</h3>
-  <table>
+  </div>
+<h3>سناریوی ریلز ۱ — عمومی: «شروع کرده‌اید و رهایش کرده‌اید؟»</h3>
+  <div class="table-wrap"><table>
     <tr><th>زمان</th><th>تصویر</th><th>متن روی تصویر یا گفتار</th></tr>
     <tr><td>۰ تا ۳ ثانیه</td><td>پس‌زمینه سفید، تیتر قرمز بزرگ</td><td>فرانسه را شروع کرده‌اید و رهایش کرده‌اید؟</td></tr>
     <tr><td>۳ تا ۱۰ ثانیه</td><td>سه کارت متنی پشت سر هم</td><td>چون از وسط راه شروع کرده‌اید؛ ویدیوهای جدا، بدون نقشه.</td></tr>
     <tr><td>۱۰ تا ۲۵ ثانیه</td><td>نمایش اسکلت مسیر</td><td>مسیر روشن این است: ۴۰ جلسه، از صفر، در سه بخش مبتدی، متوسط و پیشرفته.</td></tr>
     <tr><td>۲۵ تا ۳۵ ثانیه</td><td>کارت دعوت</td><td>مشخصات دوره در لینک صفحه. سؤال داشتید، ادمین پاسخ می‌دهد.</td></tr>
-  </table>
+  </table></div>
   <div class="copybox"><header><b>متن گفتار ریلز ۱ — نسخه قابل اجرا با صدای تیم یا متن روی تصویر</b><button class="copy-btn" type="button">کپی</button></header>
   <pre>فرانسه را شروع کرده‌اید و رهایش کرده‌اید؟ معمولا مشکل از شما نیست؛ از نقشه است.
 
@@ -320,16 +670,16 @@ General French Course
 نه کلاس حضوری لازم است، نه ساعت ثابت. مشخصات و ثبت‌نام در لینک صفحه است.
 
 — تیم لاآکادمیا</pre></div>
-  <p class="small">کاور ریلز: «از کجا شروع کنیم؟» با همان تیتر قرمز. اگر حضور نگین در تصویر ممکن شد، فقط پس از تأیید بایو و عکس از خودش؛ تا آن روز نسخه متن‌محور بالا قابل اجراست و چیزی به مدرس نسبت داده نمی‌شود.</p>
+  <p class="small">کاور ریلز: «از کجا شروع کنیم؟» با تیتر قرمز. نسخه‌ی با حضور مدرس پس از تأیید عکس و بایو از نگین اجرا می‌شود؛ پیش از آن نسخه‌ی متن‌محور می‌رود.</p>
 
   <h3>سناریوی ریلز ۲ — اشتباه رایج شروع</h3>
-  <table>
+  <div class="table-wrap"><table>
     <tr><th>زمان</th><th>تصویر</th><th>متن</th></tr>
     <tr><td>۰ تا ۳ ثانیه</td><td>تیتر بزرگ</td><td>اولین اشتباه در شروع فرانسه</td></tr>
     <tr><td>۳ تا ۱۲ ثانیه</td><td>کارت اشتباه</td><td>شروع از سخت‌ترین کتاب، بدون مسیر جلسه‌به‌جلسه.</td></tr>
     <tr><td>۱۲ تا ۲۵ ثانیه</td><td>کارت اصلاح</td><td>از صفر شروع کنید؛ هر جلسه یک قدم مشخص داشته باشد.</td></tr>
     <tr><td>۲۵ تا ۳۵ ثانیه</td><td>کارت دعوت</td><td>مسیر لاآکادمیا در لینک صفحه است.</td></tr>
-  </table>
+  </table></div>
 
   <h3>سناریوی ریلز ۳ — حقوقی: «فرانسه فقط یک زبان نیست»</h3>
   <div class="copybox"><header><b>متن گفتار ریلز ۳</b><button class="copy-btn" type="button">کپی</button></header>
@@ -344,21 +694,21 @@ General French Course
 — تیم لاآکادمیا</pre></div>
 
   <h3>سکانس استوری لانچ — پنج استوری پشت سر هم</h3>
-  <table>
+  <div class="table-wrap"><table>
     <tr><th>استوری</th><th>متن روی استوری</th><th>تعامل</th></tr>
     <tr><td>۱</td><td>فرانسه را شروع کرده‌اید؟</td><td>نظرسنجی: از صفرم / کمی بلدم / هنوز نه</td></tr>
     <tr><td>۲</td><td>دوره تازه لاآکادمیا: زبان فرانسه عمومی؛ ۴۰ جلسه ضبط‌شده از صفر</td><td>لینک صفحه محصول</td></tr>
     <tr><td>۳</td><td>سؤالت درباره شروع فرانسه چیست؟</td><td>باکس سؤال</td></tr>
     <tr><td>۴</td><td>[پاسخ پرتکرارترین سؤال واقعی همان روز، از باکس بالا]</td><td>بدون ساخت سؤال جعلی</td></tr>
     <tr><td>۵</td><td>مشاهده مشخصات و ثبت‌نام؛ سؤال‌ها از ادمین</td><td>لینک و آیدی ادمین</td></tr>
-  </table>
+  </table></div>
   <h3>سکانس استوری همیشه‌سبز ماهانه — سه استوری</h3>
-  <table>
+  <div class="table-wrap"><table>
     <tr><th>استوری</th><th>متن</th></tr>
     <tr><td>۱</td><td>اگر شروع فرانسه را عقب انداخته‌اید، مسیرش هنوز همان است: جلسه‌به‌جلسه، از صفر.</td></tr>
     <tr><td>۲</td><td>دوره ضبط‌شده زبان فرانسه عمومی لاآکادمیا در دسترس است؛ هر وقت شروع کنید، از جلسه اول شروع می‌کنید.</td></tr>
     <tr><td>۳</td><td>مشاهده مشخصات از لینک صفحه.</td></tr>
-  </table>
+  </table></div>
 </section>
 
 <section id="negin" data-editable>
@@ -372,7 +722,7 @@ General French Course
       <li>شروع کار به‌عنوان حقوقدان کارآموز در بخش داوری Mayer Brown پاریس، طبق پست خودش</li>
       <li>عضو انجمن حقوق ورزش زنان ایران، طبق پست خودش</li>
     </ul>
-    <p style="margin:8px 0 0">سابقه‌ی تدریس فرانسه در پروفایل ننوشته؛ فقط تسلط به فرانسه آمده. متن زیر همین‌ها را می‌گوید و سال سابقه یا مدرک زبانی به او نسبت نمی‌دهد. قبل از انتشار در سایت از خود نگین تأیید می‌گیرم که این پروفایل همان است.</p>
+    <p style="margin:8px 0 0">تأیید نهایی پروفایل و بایو پیش از انتشار روی سایت از خود نگین گرفته می‌شود.</p>
   </div>
   <div class="copybox"><header><b>متن معرفی نگین برای صفحه سایت — دقیق از روی لینکدین پاریس</b><button class="copy-btn" type="button">کپی</button></header>
   <pre>نگین حاجی‌زاده
@@ -384,12 +734,12 @@ General French Course
   <div class="copybox"><header><b>نسخه کوتاه معرفی نگین برای باکس مدرس، کپشن و استوری</b><button class="copy-btn" type="button">کپی</button></header>
   <pre>👩‍🏫 با تدریس خانم نگین حاجی‌زاده
 مدرس دوره «زبان فرانسه عمومی» لاآکادمیا | دانشجوی کارشناسی ارشد حقوق کسب‌وکار در پاریس | مسلط به فرانسه و انگلیسی</pre></div>
-  <p class="small">اگر چیزی در لینکدین نباشد از خود نگین می‌پرسیم و حدس نمی‌زنیم. عکس مدرس فقط روی صفحه‌ی دوره‌ی تکی و بعد از تأیید خودش می‌آید؛ روی کارت بسته‌ها عکس و نام مدرس نمی‌آید.</p>
+  <p class="small">عکس مدرس فقط روی صفحه‌ی دوره‌ی تکی و پس از تأیید خودش درج می‌شود؛ روی کارت بسته‌ها عکس و نام مدرس نمی‌آید.</p>
 </section>
 
 <section id="coursegroups" data-editable>
   <h2>متن معرفی فرانسه برای گروه و کانال دانشجویان دوره‌های مختلف</h2>
-  <p class="lead">همه‌ی متن‌ها با همان اسکلت گروه‌های لاآکادمیا نوشته شده‌اند: سلام گرم، خبر در چند خط اول، پیوند با دوره‌ای که همین دانشجوها گذرانده‌اند، قدردانی و دعوت آرام به ادمین. جمله‌ها برای هر گروه تازه‌اند. خط پیشنهاد ویژه تا مشخص شدن عدد خالی می‌ماند.</p>
+  <p class="lead">متن‌های معرفی برای هر گروه دانشجویان قبلی (جای خالی پیشنهاد ویژه پیش از ارسال پر می‌شود):</p>
 
   <div class="copybox"><header><b>گروه دانشجویان متون حقوقی آزمونی</b><button class="copy-btn" type="button">کپی</button></header>
   <pre>سلام دوستان عزیز، امیدوارم همگی سلامت باشید
@@ -572,7 +922,7 @@ info@lawacademia.org</pre></div>
 
 <section id="calendar" data-editable>
   <h2>تقویم سه ماهه بدون تاریخ، بر اساس ترتیب محتوا</h2>
-  <table>
+  <div class="table-wrap"><table>
     <tr><th>گام</th><th>کانال</th><th>محتوا</th><th>خروجی قابل چک</th></tr>
     <tr><td>۱</td><td>گروه دانشجویان قبلی</td><td>اعلان اول گروه (تلگرام ۱)</td><td>کلیک و استعلام از گرم‌ترین مخاطب</td></tr>
     <tr><td>۲</td><td>Jurist Journey</td><td>معرفی حقوقی</td><td>تست پیام حقوقی روی مخاطب خودمان</td></tr>
@@ -589,13 +939,13 @@ info@lawacademia.org</pre></div>
     <tr><td>۱۳</td><td>@flequalite و @fromsamin</td><td>تست غیرحقوقی؛ پست یا استوری فقط پس از اثبات بازدید و قیمت</td><td>تست کوچک بدون تعهد بلندمدت</td></tr>
     <tr><td>۱۴</td><td>همه کانال‌های فعال</td><td>یادآوری ماهانه آرام و ریلزهای همیشه‌سبز</td><td>چرخه ماهانه دوره آفلاین</td></tr>
     <tr><td>۱۵</td><td>گزارش داخلی</td><td>جمع‌بندی فصل برای تیم و ادمین لاآکادمیا</td><td>تصمیم فصل بعد با عدد هر کانال</td></tr>
-  </table>
+  </table></div>
   <div class="note">قاعده توقف: کانالی که کلیک آورد ولی استعلام و خرید نیاورد تکرار نمی‌شود. اگر استعلام آمد ولی خرید نیامد، اول صفحه و متن پاسخ ادمین بازبینی می‌شود؛ مشکل همیشه از کانال نیست.</div>
 </section>
 
 <section id="exacttexts" data-editable>
   <h2>همه متن‌ها دقیق و آماده ارسال</h2>
-  <p class="lead">همه‌ی متن‌های این بخش کامل‌اند و آماده‌ی ارسال. جای خالی فقط چهار مورد است: شرایط عددی قسط، پیشنهاد ویژه‌ی دانشجوهای قبلی، لینک اختصاصی هر کانال و آیدی دقیق پیج. هیچ‌کدام تا حالا ارسال نشده است.</p>
+  <p class="lead">موارد داخل کروشه (شرایط قسط، پیشنهاد ویژه‌ی دانشجوهای قبلی و لینک اختصاصی هر کانال) پیش از ارسال پر می‌شوند.</p>
 
   <div class="copybox"><header><b>استعلام رپورتاژ در رسانه‌ی مدرن آموزشی، اپلای یا فرهنگ دانشجویی</b><button class="copy-btn" type="button">کپی</button></header>
   <pre>سلام و وقت بخیر
@@ -720,8 +1070,8 @@ t.me/law_academia_admin
 
 <section id="contacts" data-editable>
   <h2>فهرست مستقیم تماس‌ها؛ آیدی ادمین و راه ارتباط با هر کانال و اینفلوئنسر</h2>
-  <p class="lead">آیدی و راه تماس مستقیم کانال‌ها و میکروها این‌جاست. هنوز هیچ پیامی ارسال نشده است.</p>
-  <table>
+  <p class="lead">آیدی و مسیر تماس مستقیم کانال‌ها و میکروها:</p>
+  <div class="table-wrap"><table>
     <tr><th>نام</th><th>آیدی یا مسیر مستقیم تماس</th><th>اندازه ثبت‌شده</th><th>وضعیت در کمپین</th><th>متن آماده در کدام بخش</th></tr>
     <tr><td>ادمین لاآکادمیا (داخلی)</td><td><code class="ltr">@Law_academia_admin</code> در تلگرام</td><td>—</td><td>مسیر ثبت‌نام و پاسخ‌گویی خودمان</td><td>پاسخ ادمین در متن‌های دقیق</td></tr>
     <tr><td>گروه دانشجویان قبلی متون؛ Law Texts Course - L.A</td><td>از طریق ادمین لاآکادمیا در تلگرام</td><td>۸۲ عضو</td><td>تماس اول ماه اول</td><td>تلگرام ۱ و ۲ و ۳</td></tr>
@@ -750,13 +1100,13 @@ t.me/law_academia_admin
     <tr><td>یوتیوب فارسی مهاجرت به فرانسه</td><td><code class="ltr">@Avecreyhane</code></td><td>نامعلوم</td><td>چک دستی ماه سوم</td><td>استعلام از راه توضیحات کانال</td></tr>
     <tr><td>لینکدین نگین حاجی‌زاده، پروفایل پاریس</td><td><code class="ltr">linkedin.com/in/negin-hajizadeh-0718571ba</code></td><td>۶۱۵ دنبال‌کننده در پروفایل</td><td>پیش از انتشار از خود نگین تأیید می‌گیرم</td><td>متن معرفی نگین</td></tr>
     <tr><td>حامی مهاجر و مدرس‌های رقیب فرانسه در اینستاگرام</td><td>برای خرید تبلیغ تماس گرفته نمی‌شود</td><td>حامی مهاجر ۵۳۱ هزار؛ رقیب نمونه ۱۱۹ هزار</td><td>حذف از خرید؛ رقیب‌ها فقط بنچ‌مارک</td><td>—</td></tr>
-  </table>
+  </table></div>
 </section>
 
 <section id="benchmarks" data-editable>
   <h2>۱۸ بنچ‌مارک</h2>
-  <p class="lead">قبل از نوشتن رپورتاژ و انتخاب کانال‌ها، نمونه‌های آموزشی دیده‌شده را کنار هم گذاشتم. از هر کدام فقط سازوکارش را برداشتم و با اندازه و لحن لاآکادمیا جلو بردم؛ عدد و ادعای تازه‌ای از آن‌ها به کمپین نیامده است.</p>
-  <table>
+  <p class="lead">نمونه‌های مرجع و کاربرد هرکدام در این کمپین:</p>
+  <div class="table-wrap"><table>
     <tr><th>ردیف</th><th>بنچ‌مارک دیده‌شده</th><th>مکانیزم اصلی آن</th><th>ترجمه‌اش برای لاآکادمیا</th></tr>
     <tr><td>۱</td><td>دولینگو در Contagious؛ بازنویسی سوشال از ۲۰۲۱ با یک فارغ‌التحصیل جوان و اختیار دادن به نیروهای جوان</td><td>تصمیم از اتاق هیئت‌مدیره نیامده؛ یک نفر اجازه گرفته تیک‌تاک مرده برند را زنده کند و مسکات جغد به ستاره سوشال تبدیل شده است</td><td>ریلز فرانسه باید کوتاه، مسئله‌محور و انسانی باشد، نه اعلان رسمی خشک؛ اجرای بدون چهره مدرس هم از همین‌جا می‌آید</td></tr>
     <tr><td>۲</td><td>کمپین «دوو مرده» دولینگو در فوریه ۲۰۲۵</td><td>مرگ جعلی مسکات، موج خبر و شوخی برندهای دیگر و رسیدن مجموع دنبال‌کننده‌ها به بیش از ۲۵ میلیون</td><td>برای برند حقوقی، شوک ممنوع است؛ نسخه آرامش این مکانیزم می‌شود یک تیتر مسئله‌دار صادقانه در کاور ریلز، نه دروغ خبری</td></tr>
@@ -776,7 +1126,7 @@ t.me/law_academia_admin
     <tr><td>۱۶</td><td>فهرست آموزشگاه‌ها در زبان ادز</td><td>مخاطب زبان اول دنبال فهرست قابل مقایسه و انتخاب سریع است، نه متن بلند تبلیغاتی</td><td>صفحه محصول باید در سی ثانیه قابل مقایسه باشد: تعداد جلسه، نوع دوره، قیمت، دسترسی، راه ثبت‌نام</td></tr>
     <tr><td>۱۷</td><td>راهنمای تبلیغ آموزشگاه در فراز اس‌ام‌اس</td><td>پیامک و یادآوری مستقیم برای آدم قبلا آشنا جواب می‌دهد، ولی برای غریبه پرهزینه و مزاحم است</td><td>ما پیامک نمی‌فرستیم؛ معادل آرام و مجازش همان یادآوری ماهانه در کانال و گروه خودمان است</td></tr>
     <tr><td>۱۸</td><td>تحلیل کن در Contagious از کمپین‌های برنده کن</td><td>کمپین‌های برنده یک ایده ساده قابل تکرار دارند که در چند کانال با لباس متفاوت برمی‌گردد</td><td>ایده تکرارشونده ما یک جمله است: مسیر روشن از صفر؛ در تلگرام با سلام و قدردانی، در اینستاگرام با کلمه کلیدی، در رپورتاژ با مسئله شروع</td></tr>
-  </table>
+  </table></div>
 
   <h3>متن کامل رپورتاژ — نسخه‌ی آموزشی و عمومی</h3>
   <p class="small">برای انتشار در رسانه‌ی مدرن آموزشی، اپلای یا فرهنگ دانشجویی (انتخاب از تریبون یا تسمینو داخل سقف ۱٬۵۰۰٬۰۰۰ تومان). عدد قسط تا مشخص شدن خالی می‌ماند و لینک‌ها فقط به صفحه‌ی راهنما و محصول می‌روند.</p>
@@ -812,10 +1162,24 @@ t.me/law_academia_admin
 
 <section id="reportage" data-editable>
   <h2>ریپورتاژ و اینفلوئنسر؛ بودجه‌ی ۷ میلیون تومانی</h2>
-  <p class="lead">سقف کل ۷٬۰۰۰٬۰۰۰ تومان است. چون ۸۰٪ مخاطب ما حقوقی‌اند، ۵٬۶۰۰٬۰۰۰ تومان برای آن‌هاست و ۱٬۴۰۰٬۰۰۰ تومان برای ۲۰٪ غیرحقوقی. رسانه‌ها و پیج‌های خشک و آزمونی مثل اختبار و وکلاپرس را کنار گذاشتم چون به لحن مدرن، مهارتی و بین‌المللی لاآکادمیا نمی‌خورند. فرادرس (۶٬۸۰۰٬۰۰۰ تومان) هم تنهایی تقریباً کل بودجه را می‌برد و بیرون ماند.</p>
+  <p class="lead">سقف کل ۷٬۰۰۰٬۰۰۰ تومان: ۵٬۶۰۰٬۰۰۰ تومان (۸۰٪) برای بخش حقوقی و ۱٬۴۰۰٬۰۰۰ تومان (۲۰٪) برای بخش غیرحقوقی.</p>
 
   <h3>تقسیم بودجه</h3>
-  <table>
+  <div class="budget-viz" aria-label="نمودار تقسیم بودجه ۸۰ به ۲۰">
+    <div class="budget-head">
+      <span>تخصیص بودجه‌ی ۷٬۰۰۰٬۰۰۰ تومانی</span>
+      <span class="budget-ratio">۸۰٪ حقوقی · ۲۰٪ غیرحقوقی</span>
+    </div>
+    <div class="budget-track">
+      <div class="budget-seg seg-legal" style="width:80%"><span>حقوقی · ۵٬۶۰۰٬۰۰۰</span></div>
+      <div class="budget-seg seg-general" style="width:20%"><span>۲۰٪</span></div>
+    </div>
+    <div class="budget-legend">
+      <span><i class="dot dot-red"></i>بخش حقوقی (۸۰٪): ۵٬۶۰۰٬۰۰۰ تومان — میکروهای حقوقی، رپورتاژ مدرن، ذخیره‌ی کانال برنده</span>
+      <span><i class="dot dot-dark"></i>بخش غیرحقوقی (۲۰٪): ۱٬۴۰۰٬۰۰۰ تومان — کانال تلگرام و میکروی فرانسه</span>
+    </div>
+  </div>
+  <div class="table-wrap"><table>
     <tr><th>کجا</th><th>مخاطب</th><th>سقف (تومان)</th><th>شرط</th></tr>
     <tr><td>@aynaz_eyvazi؛ استوری و ریلز</td><td>حقوقی</td><td>۱٬۵۰۰٬۰۰۰</td><td>میانگین بازدید و قیمت روشن، لینک و کلمه‌ی اختصاصی</td></tr>
     <tr><td>@rezvanfarokhpour؛ استوری و ریلز</td><td>حقوقی</td><td>۱٬۲۰۰٬۰۰۰</td><td>همان شرط؛ سابقه‌ی همکاری با پیج دارد</td></tr>
@@ -827,23 +1191,22 @@ t.me/law_academia_admin
     <tr><td>@fromsamin؛ استوری یا پست</td><td>غیرحقوقی</td><td>۶۰۰٬۰۰۰</td><td>اگر قبول نکرد یا گران بود، نوبت @panizinparis برای استعلام است</td></tr>
     <tr><td><b>جمع غیرحقوقی‌ها (۲۰٪)</b></td><td></td><td><b>۱٬۴۰۰٬۰۰۰</b></td><td></td></tr>
     <tr><td><b>جمع کل</b></td><td></td><td><b>۷٬۰۰۰٬۰۰۰</b></td><td></td></tr>
-  </table>
-  <div class="note">سقف‌ها حد بالای تصمیم خودمان است، نه قیمتی که کسی اعلام کرده. هر کسی قیمت بالاتر گفت یا آمار بازدید نداد، می‌رویم سراغ نفر بعدی در فهرست انتظار. بدون قیمت روشن، میانگین بازدید و لینک اختصاصی هیچ پرداختی انجام نمی‌شود.</div>
+  </table></div>
+  <div class="note">شرط پرداخت برای هر میکرو و رسانه: اعلام تعرفه‌ی قطعی در سقف تعیین‌شده، میانگین بازدید ۱۰ محتوای اخیر و لینک یا کلمه‌ی اختصاصی.</div>
 
   <h3>میکروها؛ چه کسی و چرا</h3>
-  <table>
+  <div class="table-wrap"><table>
     <tr><th>آیدی</th><th>دنبال‌کننده</th><th>چه می‌کند</th><th>چرا او (و ریسکش)</th></tr>
     <tr><td>@aynaz_eyvazi</td><td>۱۱٫۲ هزار</td><td>طنز و زندگی دانشجوی حقوق و آزمون وکالت</td><td>ریل‌ها ۸ تا ۳۰ هزار بازدید؛ کامنت‌ها درباره‌ی آزمون و دنیای دانشجویی؛ لحن صمیمی و غیرخشک. فعال (آذر ۱۴۰۵). هماهنگی از دایرکت</td></tr>
     <tr><td>@rezvanfarokhpour</td><td>۷٫۷ هزار</td><td>فارغ‌التحصیل حقوق، مجری دوزبانه، مربی سخنرانی</td><td>قبلاً با پیج لاآکادمیا همکاری داشته (در تگ‌های پیج دیده می‌شود)؛ ریل‌ها ۶ تا ۲۳۰ هزار بازدید؛ مخاطبش وکیل و دانشجوی حقوق است. فعال (آذر ۱۴۰۵)</td></tr>
     <tr><td>@law_yasaman</td><td>۶٫۹ هزار</td><td>ویلاگ مطالعه‌ی دانشجوی حقوق</td><td>مخاطب کاملاً حقوقی و هم‌سن‌وسال؛ فعال (آذر ۱۴۰۵)؛ مناسب تست کوچک یا جایگزین</td></tr>
     <tr><td>@fromsamin</td><td>۴٫۹ هزار</td><td>زندگی بعد از مهاجرت به فرانسه؛ زبان، تحصیل و آلترنانس (مونپلیه)</td><td>فعال (آذر ۱۴۰۵)؛ بازدید ۳٫۴ تا ۷۲٫۹ هزار؛ مخاطب همان کسانی‌اند که فرانسه می‌خواهند. حجم کار کوچک و به‌صرفه</td></tr>
     <tr><td>@panizinparis</td><td>۳۰٫۸ هزار</td><td>زندگی در پاریس، تجربه‌ی مهاجرت</td><td>ریل‌ها ۸٫۸ تا ۴۸٫۷ هزار بازدید؛ آخرین پست شهریور ۱۴۰۵؛ سؤال مهاجرتی در بایو بسته است، پس پیام فقط درباره‌ی محتوا و همکاری باشد. فهرست انتظار غیرحقوقی</td></tr>
-    <tr><td>@aylarinmotion__</td><td>۹۷۵</td><td>LL.M. اوترخت؛ از منتورهای لاآکادمیا</td><td>میکرو نیست و پرداخت نمی‌خواهد. می‌شود از او یک معرفی رایگان یا یک تجربه‌ی تحصیل در خارج برای کپشن گرفت</td></tr>
-  </table>
-  <div class="verdict"><b>میکروی حقوقی خارج از ایران؟</b> در جستجوی اینستاگرام، میکروی حقوقی فعال مقیم خارج که مخاطب فارسی‌زبان حقوقی داشته باشد پیدا نشد. میکروهای حقوقی فعال داخل ایران‌اند و مقیم‌های فرانسه غیرحقوقی‌اند. پس میکروهای حقوقی را از داخل می‌گیریم و غیرحقوقی‌ها را از فرانسه.<br><b>آیا لاآکادمیا را دنبال می‌کنند؟</b> اینستاگرام فهرست دنبال‌کننده‌های پیج را در حالت وب محدود کرده و به این حساب نشان نداد. فقط رضوان فرخ‌پور با تگ و همکاری قبلی به پیج وصل است. ادمین پیج می‌تواند در سه دقیقه آیدی بقیه را داخل لیست فالوورهای خود پیج چک کند.</div>
+  </table></div>
+  <div class="note">چک کردن فالوور بودن میکروها در لیست فالوورهای پیج <code class="ltr">@law_academia</code> در هفته‌ی اول توسط ادمین پیج انجام می‌شود. از فهرست بالا، سابقه‌ی همکاری <code class="ltr">@rezvanfarokhpour</code> با پیج ثبت شده است.</div>
 
   <h3>چه کسانی بیرون ماندند</h3>
-  <table>
+  <div class="table-wrap"><table>
     <tr><th>چه کسی</th><th>چرا</th></tr>
     <tr><td>اختبار، وکلاپرس و رسانه‌های خشک آزمونی</td><td>لحن کلاسیک و اداری دارند و با کانسپت مدرن، مهارتی و بین‌المللی لاآکادمیا نمی‌خوانند</td></tr>
     <tr><td>مجله فرادرس</td><td>۶٬۸۰۰٬۰۰۰ تومان است و تنهایی کل بودجه‌ی ۷ میلیونی را می‌بلعد؛ مخاطبش هم بیشتر عمومی است</td></tr>
@@ -851,7 +1214,7 @@ t.me/law_academia_admin
     <tr><td>@rahekooch و صفحه‌های بالای ۶۰ هزار</td><td>آژانس مهاجرت یا گران و خارج از دسته‌ی میکرو</td></tr>
     <tr><td>صفحه‌های ایتالیا و هلند</td><td>مخاطبشان دنبال زبان فرانسه نیست</td></tr>
     <tr><td>دیجیاتو، ایران تحصیل، حامی مهاجر، Luxevisa</td><td>گران، غیرهدف یا بدون محصول رسمی رپورتاژ</td></tr>
-  </table>
+  </table></div>
 
   <h3>پانزده معیار قبل از پرداخت به هر میکرو</h3>
   <p class="small">جواب «نه» به مورد ۱ تا ۳ یعنی حذف؛ از بقیه حداقل ۱۱ جواب «بله» لازم است.</p>
@@ -874,7 +1237,7 @@ t.me/law_academia_admin
   </ol>
 
   <h3>اجرا؛ دوازده هفته</h3>
-  <table>
+  <div class="table-wrap"><table>
     <tr><th>هفته</th><th>کار</th><th>خرج (تومان)</th></tr>
     <tr><td>۱ و ۲</td><td>استعلام قیمت از آیناز، رضوان، یاسمن و @fromsamin؛ انتخاب رسانه‌ی مدرن رپورتاژ در تریبون/تسمینو؛ پیام به انجمن‌ها و گروه دانشجوهای قبلی؛ چک کردن فالوورهای پیج توسط ادمین</td><td>۰</td></tr>
     <tr><td>۳ و ۴</td><td>انتشار در انجمن‌های حقوق تهران، شهید بهشتی و علامه و کانال Jurist Journey</td><td>۰</td></tr>
@@ -882,20 +1245,20 @@ t.me/law_academia_admin
     <tr><td>۷ و ۸</td><td>رضوان و تست کوچک یاسمن (حقوقی) + @flequalite (غیرحقوقی)</td><td>تا ۲٬۵۰۰٬۰۰۰</td></tr>
     <tr><td>۹</td><td>شمارش کلیک، دایرکت، ثبت‌نام و هزینه‌ی هر ثبت‌نام برای هر کانال</td><td>۰</td></tr>
     <tr><td>۱۰ تا ۱۲</td><td>تکرار کانال برنده با ذخیره‌ی حقوقی + @fromsamin (غیرحقوقی)</td><td>تا ۱٬۵۰۰٬۰۰۰</td></tr>
-  </table>
+  </table></div>
   <div class="note"><b>قاعده‌ی توقف:</b> کانالی که تا ۱۴ روز بعد از انتشار نه کلیک آورد نه دایرکت و کلمه، تکرار نمی‌شود. اگر دایرکت آمد ولی ثبت‌نام نشد، اول صفحه و پاسخ ادمین را بررسی می‌کنیم؛ مشکل همیشه از کانال نیست. بعد از هر انتشار سه عدد ثبت می‌شود: کلیک، دایرکت یا کلمه، ثبت‌نام.</div>
   <div class="verdict"><b>خلاصه:</b> ۵٬۶۰۰٬۰۰۰ تومان (۸۰٪) روی انجمن‌ها (رایگان)، میکروهای حقوقی غیرخشک (آیناز، رضوان، یاسمن) و یک رپورتاژ مدرن آموزشی/اپلای؛ ۱٬۴۰۰٬۰۰۰ تومان (۲۰٪) روی @flequalite و @fromsamin. @panizinparis در فهرست انتظار است. اختبار، وکلاپرس، فرادرس، دیجیاتو، ایران تحصیل، حامی مهاجر، Luxevisa و مدرس‌های رقیب از این دور حذف شدند.</div>
 </section>
 
 <section id="seo" data-editable>
   <h2>سئو در یک نگاه</h2>
-  <table>
+  <div class="table-wrap"><table>
     <tr><th>دارایی</th><th>کار</th><th>نیت</th></tr>
     <tr><td>صفحه محصول</td><td>متا و اسکیمای Course فقط با قیمت و وضعیت قطعی؛ پرسش‌های متداول واقعی؛ لینک از همه دوره‌ها و بسته‌های شامل فرانسه</td><td>خرید</td></tr>
     <tr><td>راهنمای شروع از صفر</td><td>صفحه راهنما با لینک به محصول: از کجا شروع کنم، اگر کمی بلدم از کجا ادامه دهم، چقدر طول می‌کشد</td><td>شروع یادگیری</td></tr>
     <tr><td>راهنمای تحصیل و اپلای</td><td>پیوند زبان و مسیر تحصیل، بدون وعده پذیرش؛ لینک به مشاوره و محصول</td><td>تحصیل</td></tr>
     <tr><td>بلاگ</td><td>فقط روایت واقعی دانشجو یا مدرس، پس از تأیید تیم؛ آهنگ کم‌حجم</td><td>اعتماد</td></tr>
-  </table>
+  </table></div>
   <div class="copybox"><header><b>متای آماده صفحه محصول</b><button class="copy-btn" type="button">کپی</button></header>
   <pre>عنوان:
 آموزش زبان فرانسه از صفر | دوره ضبط‌شده زبان فرانسه عمومی — لاآکادمیا
@@ -912,7 +1275,7 @@ t.me/law_academia_admin
   <p>در ۲۸ روز اخیر، سایت برای سه عبارت فرانسوی نمایش گرفته ولی هیچ کلیکی نیامده است: «تحصیل حقوق در فرانسه» با ۳۸ نمایش در جایگاه میانگین ۲۰٫۴، «رشته حقوق در فرانسه» با ۳۱ نمایش در جایگاه ۲۷٫۷ و «دانشگاه حقوق فرانسه» با ۱ نمایش در جایگاه ۸. یعنی صفحه‌های فعلی سایت در صفحه دوم و سوم گوگل برای همین نیت‌ها دیده می‌شوند و جای رشدشان همین‌جاست. عنوان و بخش‌های صفحه راهنما با همین دو عبارت اول ساخته شده‌اند تا همان نمایش‌های موجود به کلیک تبدیل شوند. برای خود عبارت‌های «آموزش زبان فرانسه» و «زبان فرانسه از صفر» در سرچ کنسول سایت عددی ثبت نشده است؛ پس برایشان حجم جست‌وجو ادعا نمی‌شود و انتخابشان بر اساس نیت جست‌وجو است، نه عدد ساختگی.</p>
 
   <h3>صفحه راهنما؛ ساخته و منتشر شد</h3>
-  <table>
+  <div class="table-wrap"><table>
     <tr><th>مورد</th><th>وضعیت انجام‌شده</th></tr>
     <tr><td>نوع صفحه</td><td>برگه (Page) جدا از نوشته‌های بلاگ، با عنوان روشن «راهنمای شروع زبان فرانسه؛ از صفر تا ادامه مسیر»؛ در فهرست بلاگ نمی‌آید و راهش از نقشه سایت و لینک‌های داخلی است</td></tr>
     <tr><td>نشانی</td><td><code class="ltr">lawacademia.org/french-start-guide/</code></td></tr>
@@ -921,10 +1284,10 @@ t.me/law_academia_admin
     <tr><td>لحن و طراحی</td><td>همان لحن اطلاع‌رسان پیج و گروه: خبر مستقیم، بولت روشن، دعوت نرم به ادمین؛ رنگ قرمز فقط قرمز لوگو #FF0000 و فونت همان فونت سایت از قالب برگه می‌آید</td></tr>
     <tr><td>لینک‌های خروجی</td><td>به صفحه همه دوره‌ها و دوره‌های متون جامع، متون آزمونی، حقوق بین‌الملل عمومی و مقاله‌نویسی؛ لینک محصول فرانسه عمدا گذاشته نشده تا صفحه محصول روز لانچ برسد و لینک شکسته نداشته باشیم</td></tr>
     <tr><td>لینک ورودی و فوتر</td><td>فوتر سایت از قالب اختصاصی می‌آید و دست نخورد تا چیزی نشکند. مسیر امن اضافه‌کردن لینک: ویرایش صفحه همه دوره‌ها و صفحه‌های متون با بک‌آپ و تست مهمان و واردشده، یا افزودن به منوی فوتر از پنل منوها پس از مشخص شدن منوی فعال قالب</td></tr>
-  </table>
+  </table></div>
 
   <h3>سئوی درون‌صفحه‌ای محصول فرانسه؛ آماده، ولی منتشرنشده</h3>
-  <table>
+  <div class="table-wrap"><table>
     <tr><th>کار</th><th>وضعیت</th></tr>
     <tr><td>وضعیت انتشار</td><td>خصوصی ماند؛ منتشر نشد</td></tr>
     <tr><td>عنوان سئو</td><td>آموزش زبان فرانسه از صفر | دوره ضبط‌شده زبان فرانسه عمومی — لاآکادمیا؛ از راه API ننشست و باید در ویرایشگر دوره از پنل یوست دستی ست شود: ویرایش دوره فرانسه ← پنل یوست ← عنوان سئو</td></tr>
@@ -933,7 +1296,7 @@ t.me/law_academia_admin
     <tr><td>تیتر اصلی صفحه</td><td>زبان فرانسه عمومی؛ زیرعنوان یک‌خطی فایده در متن آماده پیش‌نویس محصول هست</td></tr>
     <tr><td>اسکیمای Course</td><td>تا روز انتشار و فعال شدن خرید گذاشته نمی‌شود؛ قیمت و وضعیت ثبت‌نام باید اول در صفحه نهایی قطعی باشد</td></tr>
     <tr><td>هشدار ایندکس</td><td>سرچ کنسول نشان می‌دهد نشانی محصول در ۱۱ دسامبر خزیده و ایندکس شده است، با یک لینک ارجاع از صفحه درس اول. پیش از لانچ، با تیم فنی چک شود درس اول و صفحات دوره برای مهمان قفل باشند؛ اگر باز بودند اول قفل می‌شوند، بعد تبلیغ می‌رود</td></tr>
-  </table>
+  </table></div>
 
   <h3>سرچ کنسول؛ انجام‌شده</h3>
   <ul>
@@ -944,8 +1307,8 @@ t.me/law_academia_admin
   </ul>
 
   <h3>عنوان‌های بلاگ فروش‌محور نیستند؛ از مفهوم و جست‌وجو می‌سازند</h3>
-  <p class="lead">قاعده: هیچ عنوان بلاگی مستقیم نمی‌گوید «ثبت‌نام کنید» یا «دوره ما را بخرید». هر عنوان از یک سؤال یا مفهوم پرجست‌وجوی همان حوزه شروع می‌شود و در بدنه، لینک طبیعی به راهنما و بعد به دوره می‌رسد. برای دو عنوان اول، خود سرچ کنسول سایت نمایش ثبت کرده است؛ برای بقیه حجم جست‌وجو ادعا نمی‌شود.</p>
-  <table>
+  <p class="lead">عنوان‌های بلاگ از سؤال و جست‌وجوی واقعی مخاطب شروع می‌شوند و در بدنه به راهنما و دوره لینک می‌دهند.</p>
+  <div class="table-wrap"><table>
     <tr><th>عنوان پیشنهادی بلاگ</th><th>مفهوم هدف</th><th>مسیرش به دوره</th></tr>
     <tr><td>تحصیل حقوق در فرانسه؛ از انتخاب مسیر تا خواندن به زبان فرانسه</td><td>تحصیل حقوق در فرانسه؛ ۳۸ نمایش در سرچ کنسول</td><td>لینک به بخش تحصیل حقوق در راهنما و بعد به دوره</td></tr>
     <tr><td>رشته حقوق در فرانسه چطور است؟</td><td>رشته حقوق در فرانسه؛ ۳۱ نمایش در سرچ کنسول</td><td>لینک به راهنما و دوره‌های حقوق بین‌الملل و فرانسه</td></tr>
@@ -957,23 +1320,22 @@ t.me/law_academia_admin
     <tr><td>اشتباه‌های رایج در شروع زبان فرانسه</td><td>مشکل شروع پراکنده</td><td>لینک به کاروسل و راهنما</td></tr>
     <tr><td>دوره ضبط‌شده یا کلاس ترمیک؛ کدام برای شروع فرانسه بهتر است؟</td><td>مقایسه شیوه یادگیری</td><td>لینک مقایسه‌ای به دوره آفلاین</td></tr>
     <tr><td>خواندن منابع فرانسوی‌زبان برای پژوهش حقوقی</td><td>منابع و پژوهش حقوقی</td><td>لینک به دوره فرانسه و متون جامع</td></tr>
-  </table>
+  </table></div>
 
   <h3>بک‌لینک و لینک داخلی؛ برنامه دقیق با انکرهای آماده</h3>
-  <table>
+  <div class="table-wrap"><table>
     <tr><th>منبع لینک</th><th>صفحه مقصد</th><th>متن دقیق لینک</th><th>شرط اجرا</th></tr>
     <tr><td>رپورتاژ رسانه‌ی مدرن آموزشی/اپلای</td><td>راهنما و پس از لانچ محصول</td><td>آموزش زبان فرانسه از صفر</td><td>DA مناسب، اسپم‌اسکور زیر ۵٪ و لینک فالو ماندگار</td></tr>
     <tr><td>انجمن‌های حقوق</td><td>راهنما</td><td>راهنمای شروع زبان فرانسه</td><td>لینک اختصاصی هر انجمن در پیام معرفی</td></tr>
     <tr><td>صفحه همه دوره‌ها</td><td>راهنما</td><td>راهنمای شروع زبان فرانسه</td><td>با بک‌آپ قالب و تست مهمان و واردشده</td></tr>
     <tr><td>صفحه‌های متون حقوقی و بین‌الملل</td><td>راهنما</td><td>زبان فرانسه برای حقوقدان</td><td>در ویرایش بعدی همان صفحه‌ها با حفظ متن فعلی</td></tr>
     <tr><td>پست‌های بلاگ آینده با عنوان‌های بالا</td><td>راهنما</td><td>هر بار یک لینک طبیعی وسط متن</td><td>انتشار پس از تأیید تیم</td></tr>
-  </table>
-  <p class="small">هیچ بک‌لینک پولی یا خودکار پیش از اجرای کمپین ساخته نشده است. خرید لینک بی‌ربط و انبوه‌سازی مقاله، همان کاری است که راهنمای رسمی گوگل و استراتژی محتوای سایت هر دو از آن نهی کرده‌اند.</p>
+  </table></div>
 </section>
 
 <section id="checklist" data-editable>
   <h2>چک‌لیست اجرا</h2>
-  <table>
+  <div class="table-wrap"><table>
     <tr><th>ردیف</th><th>کار</th><th>مسئول</th><th>وضعیت</th></tr>
     <tr><td>۱</td><td>نهایی کردن شرایط قسط و پیشنهاد ویژه‌ی دانشجوهای قبلی (تعداد و مبلغ)</td><td>من (حنا)</td><td><span class="tag warn">باز؛ تنها عدد گم‌شده‌ی متن‌ها</span></td></tr>
     <tr><td>۲</td><td>تأیید پروفایل پاریس، بایو، سرفصل، نقشه‌ی سطح و نمونه‌ی جلسه از نگین</td><td>من از نگین</td><td><span class="tag warn">باز</span></td></tr>
@@ -983,12 +1345,14 @@ t.me/law_academia_admin
     <tr><td>۶</td><td>انتشار صفحه‌ی محصول فقط روز لانچ و بعد از تست خرید؛ قفل بودن درس اول و صفحه‌های دوره برای مهمان</td><td>تیم فنی و ادمین</td><td><span class="tag warn">قبل از هر تبلیغ</span></td></tr>
     <tr><td>۷</td><td>ست کردن دستی عنوان سئو و توضیح متا در پنل یوست؛ راهنما در lawacademia.org/french-start-guide/ منتشر شده است</td><td>ادمین سایت</td><td><span class="tag warn">باز</span></td></tr>
     <tr><td>۸</td><td>گزارش ماهانه‌ی چهارستونه: خرج، استعلام، ثبت‌نام، هزینه‌ی هر ثبت‌نام به تفکیک کانال</td><td>من و ادمین لاآکادمیا</td><td><span class="tag ok">پایان هر ماه</span></td></tr>
-  </table>
-  <div class="verdict"><b>جمع‌بندی:</b> کانال‌ها انتخاب شده‌اند و بودجه‌ی ۷ میلیونی دقیق ۸۰ به ۲۰ تقسیم شده است. تا عدد قسط و پیشنهاد ویژه نهایی نشده، نه پیامی بیرون می‌رود و نه یک تومان خرج می‌شود.</div>
+  </table></div>
+  <div class="verdict"><b>گیت شروع اجرا:</b> نهایی شدن عدد قسط و پیشنهاد ویژه‌ی دانشجوهای قبلی، سپس شروع گام اول.</div>
 </section>
 
 <footer>برنامه‌ی کمپین فرانسه لاآکادمیا · تاریخ‌ها هنگام اجرا روی گام‌ها نشانده می‌شود.</footer>
-</main>
+  </main>
+</div>
+
 <script>
 (function(){
   var editing = false;
@@ -1001,7 +1365,7 @@ t.me/law_academia_admin
         if (el.tagName === 'SECTION') el.classList.toggle('editing', on);
       }
     });
-    toggle.textContent = on ? 'تمام ویرایش' : 'ویرایش کن';
+    toggle.textContent = on ? 'پایان ویرایش' : 'ویرایش کن';
   }
   toggle.addEventListener('click', function(){ setEditing(!editing); });
   document.getElementById('printBtn').addEventListener('click', function(){ setEditing(false); window.print(); });
@@ -1010,6 +1374,7 @@ t.me/law_academia_admin
     var clone = document.documentElement.cloneNode(true);
     clone.querySelectorAll('[contenteditable]').forEach(function(el){ el.removeAttribute('contenteditable'); });
     clone.querySelectorAll('.editing').forEach(function(el){ el.classList.remove('editing'); });
+    var pf = clone.querySelector('#progressFill'); if (pf) pf.style.width = '0%';
     var html = '<!doctype html>\n' + clone.outerHTML;
     var blob = new Blob([html], {type:'text/html;charset=utf-8'});
     var a = document.createElement('a');
@@ -1018,13 +1383,19 @@ t.me/law_academia_admin
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
   });
+
   document.querySelectorAll('.copy-btn').forEach(function(btn){
     btn.addEventListener('click', function(){
       var pre = btn.closest('.copybox').querySelector('pre');
       var text = pre.innerText;
-      function done(){ var old = btn.textContent; btn.textContent = 'کپی شد'; setTimeout(function(){ btn.textContent = old; }, 1600); }
+      function done(){
+        var old = btn.textContent;
+        btn.textContent = 'کپی شد ✓';
+        btn.classList.add('copied');
+        setTimeout(function(){ btn.textContent = old; btn.classList.remove('copied'); }, 1600);
+      }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
       } else { fallback(); }
       function fallback(){
         var ta = document.createElement('textarea');
@@ -1035,6 +1406,23 @@ t.me/law_academia_admin
       }
     });
   });
+
+  // Scroll progress + active TOC spy
+  var fill = document.getElementById('progressFill');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main.content section[id]'));
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('[data-toc]'));
+  function onScroll(){
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    if (docH > 0 && fill) fill.style.width = Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) + '%';
+    var current = sections[0] ? sections[0].id : '';
+    var offset = window.scrollY + 120;
+    for (var i = 0; i < sections.length; i++){
+      if (sections[i].offsetTop <= offset) current = sections[i].id;
+    }
+    tocLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('data-toc') === current); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
 })();
 </script>
 </body>
